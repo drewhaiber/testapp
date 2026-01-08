@@ -1,0 +1,11 @@
+C:\proj\testapp46\ConsoleApp1\bin\Debug\ConsoleApp1.exe.config
+C:\proj\testapp46\ConsoleApp1\bin\Debug\ConsoleApp1.exe
+C:\proj\testapp46\ConsoleApp1\bin\Debug\ConsoleApp1.pdb
+C:\proj\testapp46\ConsoleApp1\bin\Debug\Chaos.NaCl.dll
+C:\proj\testapp46\ConsoleApp1\bin\Debug\Newtonsoft.Json.dll
+C:\proj\testapp46\ConsoleApp1\bin\Debug\Newtonsoft.Json.xml
+C:\proj\testapp46\ConsoleApp1\obj\Debug\testapp.csproj.AssemblyReference.cache
+C:\proj\testapp46\ConsoleApp1\obj\Debug\testapp.csproj.CoreCompileInputs.cache
+C:\proj\testapp46\ConsoleApp1\obj\Debug\testapp.csproj.Up2Date
+C:\proj\testapp46\ConsoleApp1\obj\Debug\ConsoleApp1.exe
+C:\proj\testapp46\ConsoleApp1\obj\Debug\ConsoleApp1.pdb
