@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace DeploymentTokenTestClient
 {
@@ -35,12 +36,30 @@ namespace DeploymentTokenTestClient
                     if (string.IsNullOrWhiteSpace(token))
                     {
                         Console.WriteLine("Please provide a deployment token for connect mode.");
-                        Console.WriteLine("Usage: TestED25519.exe connect <deployment_token>");
+                        Console.WriteLine("Usage: TestED25519.exe connect <deployment_token> [url] [-http]");
                         return;
                     }
 
+                    string url = TestClient.STAGING_URL;
+                    bool useHttp = false;
+                    
+                    // Parse arguments
+                    for (int i = 2; i < args.Length; i++)
+                    {
+                        if (args[i] == "-http")
+                        {
+                            useHttp = true;
+                        }
+                        else
+                        {
+                            url = args[i];
+                        }
+                    }
+                    
                     Console.WriteLine("Using deployment token: " + token);
-                    var connectClient = new TestClient(token);
+                    Console.WriteLine("Using URL: " + url);
+                    Console.WriteLine("Using HTTP: " + (useHttp ? "true" : "false"));
+                    var connectClient = new TestClient(token, url, useHttp);
                     connectClient.GenerateKeyPairs();
 
                     bool connectSuccess = await connectClient.ConnectToServerAsync();
@@ -68,7 +87,7 @@ namespace DeploymentTokenTestClient
                 default:
                     Console.WriteLine("Invalid mode specified. Use 'connect', 'redeploy', 'verify', or 'generate'.");
                     Console.WriteLine("Usage:");
-                    Console.WriteLine("  TestED25519.exe connect <deployment_token>");
+                    Console.WriteLine("  TestED25519.exe connect <deployment_token> [url] [-http]");
                     Console.WriteLine("  TestED25519.exe redeploy");
                     Console.WriteLine("  TestED25519.exe verify <deployment_token>");
                     Console.WriteLine("  TestED25519.exe generate");

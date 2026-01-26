@@ -11,17 +11,24 @@ namespace DeploymentTokenTestClient {
     public class TestClient
     {
         private readonly string deploymentToken;
+        private readonly string serverUrl;
+        private readonly bool useHttp;
         private readonly HttpClient httpClient = new HttpClient();
 
         public byte[] edPrivateKey;
         public byte[] edPublicKey;
         public byte[] curvePrivateKey;
         public byte[] curvePublicKey;
-        public static string URL = "staging.evosecurity.com";
+        public static string PROD_URL = "api.evosecurity.com";
+        public static string STAGING_URL = "staging.evosecurity.com";
+        public static string URL = STAGING_URL;
 
-        public TestClient(string token)
+
+        public TestClient(string token, string url = null, bool http = false)
         {
             deploymentToken = token;
+            serverUrl = url ?? STAGING_URL;
+            useHttp = http;
         }
 
         public TestClient()
@@ -78,7 +85,7 @@ namespace DeploymentTokenTestClient {
             try
             {
                 var response = await httpClient.PostAsync(
-                    $"http://{URL}/api/v3/agents/connect_redeployment_token",
+                    $"https://{URL}/api/v3/agents/connect_redeployment_token",
                     content
                 );
 
@@ -181,13 +188,13 @@ namespace DeploymentTokenTestClient {
             var json = JsonConvert.SerializeObject(payload);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            Console.WriteLine("Sending JSON to https://" + URL + "/api/v3/agents/connect_deployment_token:");
+            Console.WriteLine("Sending JSON to " + (useHttp ? "http://" : "https://") + serverUrl + "/api/v3/agents/connect_deployment_token:");
             Console.WriteLine(json);
 
             HttpResponseMessage response;
             try
             {
-                response = await httpClient.PostAsync("https://" + URL + "/api/v3/agents/connect_deployment_token", content);
+                response = await httpClient.PostAsync((useHttp ? "http://" : "https://") + serverUrl + "/api/v3/agents/connect_deployment_token", content);
             }
             catch (Exception ex)
             {
